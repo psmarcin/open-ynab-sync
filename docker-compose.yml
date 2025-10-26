@@ -8,6 +8,8 @@ services:
       dockerfile: Dockerfile
     container_name: open-ynab-sync
     restart: unless-stopped
+    networks:
+      - open-ynab-sync-network
     dns:
       - 1.1.1.1
       - 8.8.8.8
@@ -37,3 +39,7 @@ services:
       timeout: 10s
       retries: 3
       start_period: 10s
+
+networks:
+  open-ynab-sync-network:
+    driver: bridge
